@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./ss19-p1.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Register</h2>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+          />
+          <small class="error error-email"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+          />
+          <small class="error error-password"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password:</label>
+          <input
+            type="password"
+            id="confirm-password"
+            placeholder="Enter your confirm password"
+          />
+          <small class="error error-confirm-password"></small>
+        </div>
+
+        <button type="submit" id="register-btn">Register</button>
+      </form>
+
+      <p id="message" style="margin-top: 15px"></p>
+    </div>
+    <script src="./ss19-p1.js"></script>
+  </body>
+</html>
