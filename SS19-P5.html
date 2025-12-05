@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Manager</title>
+    <link rel="stylesheet" href="./ss19-p5.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-btn" id="show-modal">
+        <h1>ADD BOOKMARK</h1>
+      </div>
+
+      <div class="bookmark-container" id="bookmark-list"></div>
+    </div>
+
+    <div class="modal-container" id="modal">
+      <div class="modal">
+        <i class="fas fa-times close-icon" id="close-modal"></i>
+        <div class="modal-header">
+          <h3>Add Bookmark</h3>
+        </div>
+        <div class="modal-content">
+          <form id="bookmark-form">
+            <div class="form-group">
+              <label for="website-name" class="form-label">Website Name</label>
+              <input
+                type="text"
+                id="website-name"
+                class="form-input"
+                placeholder="Ví dụ: Google"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="website-url" class="form-label">Website URL</label>
+              <input
+                type="text"
+                id="website-url"
+                class="form-input"
+                placeholder="https://google.com"
+                required
+              />
+            </div>
+
+            <button type="submit" class="save-btn">Save</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./ss19-p5.js"></script>
+  </body>
+</html>

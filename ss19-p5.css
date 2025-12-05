@@ -1,0 +1,208 @@
+:root {
+  --primary-color: #4ae077; /* Màu xanh chủ đạo */
+  --bg-color: #352f5b; /* Màu nền tối */
+  --card-bg: #201b38; /* Màu nền của từng bookmark */
+  --modal-bg: #fff; /* Màu nền modal */
+  --text-color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  /* Lỗi 1: Đã sửa background-image và thêm transparent cho hiệu ứng chấm bi */
+  background-image: radial-gradient(#423a6f 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+/* Container Chinh*/
+.container {
+  width: 100%;
+  /* Lỗi 2: Đã sửa min-width thành max-width */
+  max-width: 800px;
+}
+
+.header-btn {
+  /* Lỗi 3: Đã sửa border-color thành background-color */
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  margin-bottom: 20px;
+}
+
+.header-btn:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Danh sach Bookmark*/
+.bookmark-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+.item {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px 20px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.item:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.name img {
+  height: 20px;
+  width: 20px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.delete-bookmark {
+  cursor: pointer;
+  color: #777;
+  transition: 0.2s;
+}
+
+.delete-bookmark:hover {
+  color: #ff4d4d;
+}
+
+/* Modal Style */
+.modal-container {
+  /* Lỗi 4: Đã sửa border-color thành background-color */
+  background-color: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal-container.show-modal {
+  display: flex; /* hien khi co class show-modal*/
+}
+
+.modal {
+  /* Lỗi 5: Đã sửa border-color thành background-color */
+  background-color: var(--modal-bg);
+  width: 500px;
+  /* Đã chỉnh lại min-width thành max-width để Modal không quá to trên màn hình lớn */
+  max-width: 90%;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  color: #333;
+  /* Lỗi 6: Đã sửa tên animation từ sldeDown thành slideDown */
+  animation: slideDown 0.4s ease;
+}
+
+/* Lỗi 7: Đã sửa tên keyframes từ sideDown thành slideDown */
+@keyframes slideDown {
+  from {
+    /* Lỗi 8: Đã thêm đơn vị px */
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    /* Lỗi 9: Đã sửa translate(0) thành translateY(0) */
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.close-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 20;
+}
+.modal-header {
+  /* Đã sửa border-color thành background-color */
+  background-color: var(--primary-color);
+  padding: 20px;
+  color: white;
+}
+
+.modal-content {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 16px;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  border-width: 2px;
+}
+
+.save-btn {
+  width: 100px;
+  padding: 10px;
+  /* Lỗi 10: Đã sửa border-color thành background-color */
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+}
+.save-btn:hover {
+  opacity: 0.9;
+}
